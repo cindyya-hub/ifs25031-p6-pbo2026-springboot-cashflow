@@ -100,7 +100,7 @@ class AiAdapterTest {
         for (String bad : new String[] {
                 "bukan json", "[]", "{}", "{\"choices\":[]}", "{\"choices\":[1]}",
                 "{\"choices\":[{\"message\":{\"content\":5}}]}",
-                reply("tidak ada array"), reply("[]"), reply("[{\"description\":\"\"}]"), reply("[1,]"),
+                reply("tidak ada array"), reply("] ["), reply("[]"), reply("[{\"description\":\"\"}]"), reply("[1,]"),
                 reply("[{\"a\":1} x]")}) {
             assertThrows(ValidationException.class, () -> service((u, k, b) -> bad).generateTransactions("x"), bad);
         }
