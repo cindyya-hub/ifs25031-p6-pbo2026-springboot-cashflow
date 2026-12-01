@@ -50,6 +50,7 @@ public class ProfileView extends VerticalLayout {
         this.userUseCase = userUseCase;
         this.users = users;
         this.storage = storage;
+        getElement().setAttribute("role", "main"); // landmark <main> (Axe: landmark-one-main, region)
 
         username.setReadOnly(true);
         username.setWidthFull();

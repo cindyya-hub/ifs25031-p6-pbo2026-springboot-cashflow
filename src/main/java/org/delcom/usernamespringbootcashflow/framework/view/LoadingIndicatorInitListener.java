@@ -15,6 +15,11 @@ public class LoadingIndicatorInitListener implements VaadinServiceInitListener {
             config.setFirstDelay(150);
             config.setSecondDelay(600);
             config.setThirdDelay(1500);
+            // <vaadin-connection-indicator> berada di luar landmark manapun -> Axe 'region'
+            uiEvent.getUI().getPage().executeJs(
+                    "const mark = () => document.querySelectorAll('vaadin-connection-indicator').forEach(el => {"
+                            + " el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Status koneksi'); });"
+                            + " mark(); setTimeout(mark, 500); setTimeout(mark, 2000);");
         });
     }
 }

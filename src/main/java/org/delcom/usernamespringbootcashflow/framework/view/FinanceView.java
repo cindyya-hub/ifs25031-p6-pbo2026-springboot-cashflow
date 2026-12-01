@@ -73,6 +73,7 @@ public class FinanceView extends VerticalLayout {
         this.users = users;
         this.storage = storage;
         setSizeFull();
+        getElement().setAttribute("role", "main"); // landmark <main> (Axe: landmark-one-main, region)
 
         summary.addClassName("summary-cards");
 

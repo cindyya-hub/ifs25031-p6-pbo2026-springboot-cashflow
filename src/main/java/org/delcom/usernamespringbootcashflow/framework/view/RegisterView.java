@@ -1,13 +1,14 @@
 package org.delcom.usernamespringbootcashflow.framework.view;
 
 import org.delcom.usernamespringbootcashflow.domain.exception.DomainException;
+import org.delcom.usernamespringbootcashflow.domain.exception.ValidationException;
 import org.delcom.usernamespringbootcashflow.domain.repository.IUserRepository;
 import org.delcom.usernamespringbootcashflow.framework.auth.AuthSession;
 import org.delcom.usernamespringbootcashflow.usecase.AuthUseCase;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
@@ -31,6 +32,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
     public RegisterView(IUserRepository users, AuthUseCase auth) {
         this.users = users;
         setSizeFull();
+        getElement().setAttribute("role", "main"); // landmark <main> (Axe: landmark-one-main, region)
         setAlignItems(FlexComponent.Alignment.CENTER);
         setJustifyContentMode(FlexComponent.JustifyContentMode.CENTER);
 
@@ -55,7 +57,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
             submit.setEnabled(false);
             try {
                 if (!password.getValue().equals(confirm.getValue())) {
-                    throw new org.delcom.usernamespringbootcashflow.domain.exception.ValidationException("Konfirmasi password tidak sama");
+                    throw new ValidationException("Konfirmasi password tidak sama");
                 }
                 AuthSession.login(auth.register(username.getValue(), password.getValue(), fullName.getValue()));
                 Notification.show("Registrasi berhasil", 3000, Notification.Position.TOP_END);
@@ -69,7 +71,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
             }
         });
 
-        PageCard card = new PageCard(new H2("Daftar Akun"), fullName, username, password, confirm, progress, submit,
+        PageCard card = new PageCard(new H1("Daftar Akun"), fullName, username, password, confirm, progress, submit,
                 new Span("Sudah punya akun? "), new RouterLink("Masuk", LoginView.class));
         card.setWidth("380px");
         add(card);

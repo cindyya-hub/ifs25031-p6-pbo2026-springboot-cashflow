@@ -32,6 +32,7 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
         this.userUseCase = userUseCase;
         this.users = users;
         setSizeFull();
+        getElement().setAttribute("role", "main"); // landmark <main> (Axe: landmark-one-main, region)
 
         GridStyles.apply(grid);
         grid.addColumn(User::id).setHeader("ID").setSortable(true).setAutoWidth(true).setFlexGrow(0);

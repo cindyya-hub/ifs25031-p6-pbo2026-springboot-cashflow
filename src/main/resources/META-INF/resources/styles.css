@@ -43,6 +43,11 @@ vaadin-tab[disabled] {
   max-width: 100%;
 }
 
+.page-card h1 {
+  font-size: var(--lumo-font-size-xl);
+  margin: 0;
+}
+
 /* Kartu ringkasan */
 .summary-cards {
   display: grid;

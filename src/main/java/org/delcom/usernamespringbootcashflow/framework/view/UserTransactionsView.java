@@ -39,6 +39,7 @@ public class UserTransactionsView extends VerticalLayout implements BeforeEnterO
         this.finance = finance;
         this.presenter = presenter;
         setSizeFull();
+        getElement().setAttribute("role", "main"); // landmark <main> (Axe: landmark-one-main, region)
 
         userSelect.setItemLabelGenerator(u -> u.fullName() + " (" + u.username() + ")");
         userSelect.setWidth("320px");
